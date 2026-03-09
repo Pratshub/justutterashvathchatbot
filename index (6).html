@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhoota Gappa — Where Folklore Breathes Through Fear</title>
+  <meta name="description" content="Official site of Bhoota Gappa — a horror folklore book series by Pratiksha Misra. Explore books, research logs, creatures, and the JustUtter community." />
+  <meta name="theme-color" content="#0a0a0a" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bhoota Gappa — Where Folklore Breathes Through Fear" />
+  <meta property="og:description" content="Horror folklore from India and beyond. Books, research logs, and a community of storytellers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EDYVSFH7EQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-EDYVSFH7EQ', { send_page_view: true });
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0a0a; --surface: #141414; --border: rgba(255,255,255,.08);
+      --text: #e8e8e8; --muted: #888; --accent: #b8942c; --accent-dark: #8a6d1f;
+      --radius: 8px; --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; line-height: 1.2; }
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
+    h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    p { margin-bottom: 1rem; }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,10,0.8); backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--border); }
+    nav { max-width: 1400px; margin: 0 auto; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.75rem; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.1); } }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.9rem; font-weight: 400; opacity: 0.7; transition: var(--transition); }
+    .nav-links a:hover { opacity: 1; color: var(--accent); }
+    .nav-cta { background: var(--accent); color: var(--bg); padding: 0.5rem 1.25rem; border-radius: 999px; font-weight: 500; opacity: 1 !important; }
+    .nav-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .menu-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 8px; }
+    .menu-toggle span { width: 24px; height: 2px; background: var(--text); transition: var(--transition); }
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 2rem 4rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(184,148,44,0.1) 0%, transparent 70%); animation: breathe 8s ease-in-out infinite; }
+    @keyframes breathe { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; } 50% { transform: translateX(-50%) scale(1.1); opacity: 0.5; } }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-tag { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; font-weight: 500; }
+    .hero h1 { margin-bottom: 1.5rem; }
+    .hero h1 .accent { color: var(--accent); position: relative; display: inline-block; }
+    .hero-subtitle { font-size: 1.1rem; color: var(--muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: var(--radius); font-weight: 500; font-size: 0.95rem; transition: var(--transition); cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,148,44,0.25); }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(184,148,44,0.05); }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 8rem 0; position: relative; }
+    section:nth-child(even) { background: var(--surface); }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-subtitle { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+    .grid { display: grid; gap: 2rem; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-2 { grid-template-columns: 1.5fr 1fr; gap: 3rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; transition: var(--transition); position: relative; overflow: hidden; }
+    section:nth-child(even) .card { background: var(--bg); }
+    .card:hover { border-color: rgba(184,148,44,0.3); transform: translateY(-4px); }
+    .card-badge { position: absolute; top: 1rem; right: 1rem; background: var(--accent); color: var(--bg); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .card-cover { aspect-ratio: 3/4; background: linear-gradient(135deg, rgba(184,148,44,0.05) 0%, transparent 100%); border: 1px dashed var(--border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; transition: var(--transition); }
+    .card:hover .card-cover { border-color: var(--accent); background: linear-gradient(135deg, rgba(184,148,44,0.1) 0%, transparent 100%); }
+    .card h3 { margin-bottom: 0.5rem; }
+    .card-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .card-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text); }
+    input[type="text"], input[type="email"], textarea { width: 100%; padding: 0.875rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-family: inherit; font-size: 0.95rem; transition: var(--transition); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); background: rgba(255,255,255,0.05); }
+    textarea { resize: vertical; min-height: 150px; }
+    input[type="checkbox"] { margin-right: 0.5rem; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 4rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-links { display: flex; gap: 1.5rem; margin-top: 1rem; }
+    .footer-links a { color: var(--muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .scroll-indicator { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); width: 24px; height: 36px; border: 2px solid var(--border); border-radius: 999px; display: flex; justify-content: center; padding-top: 6px; opacity: 0.5; transition: var(--transition); }
+    .scroll-indicator:hover { opacity: 1; border-color: var(--accent); }
+    .scroll-indicator::before { content: ''; width: 4px; height: 8px; background: var(--accent); border-radius: 999px; animation: scroll 2s ease-in-out infinite; }
+    @keyframes scroll { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+    @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { position: fixed; top: 72px; left: 0; right: 0; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 2rem; gap: 1.5rem; transform: translateY(-100%); opacity: 0; transition: var(--transition); border-bottom: 1px solid var(--border); }
+      .nav-links.active { transform: translateY(0); opacity: 1; }
+      .menu-toggle { display: flex; }
+      .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      section { padding: 5rem 0; }
+      .container { padding: 0 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookSeries",
+    "name": "Bhoota Gappa",
+    "author": { "@type": "Person", "name": "Pratiksha Misra" },
+    "genre": "Horror, Folklore",
+    "url": "https://bhootagappa.com"
+  }
+  </script>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo"><span class="logo-dot"></span><span>Bhoota Gappa</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#log">Research Log</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#shop" class="nav-cta">Shop</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tag">A Horror Folklore Series</p>
+      <h1>Where <span class="accent">Folklore</span> Breathes Through Fear</h1>
+      <p class="hero-subtitle">Stories from Odisha and beyond — devotion, dread, and the thin line between the living and the not&#8209;yet&#8209;gone.</p>
+      <div class="hero-buttons">
+        <a href="#books" class="btn btn-primary">Read the Books</a>
+        <a href="#log" class="btn btn-secondary">Explore Research</a>
+        <a href="#community" class="btn btn-secondary">Share Your Story</a>
+      </div>
+    </div>
+    <a href="#books" class="scroll-indicator"></a>
+  </section>
+
+  <!-- Books -->
+  <section id="books">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>The Books</h2>
+        <p class="section-subtitle">Each volume blends documented folklore, field notes, and haunted fiction. Choose your portal.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card fade-in">
+          <span class="card-badge">Part I</span>
+          <div class="card-cover" style="background:transparent;border:none;padding:0;min-height:400px;">
+            <img src="bg1.png" alt="Bhoota Gappa Part 1 Cover" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+          </div>
+          <h3>Bhoota Gappa — Untold Folklore</h3>
+          <p class="card-meta">Paperback &bull; Hardcover &bull; Kindle</p>
+          <p>The first journey into the shadows where ancient spirits whisper forgotten truths.</p>
+          <div class="card-actions">
+            <a href="https://www.amazon.in/Bhoota-Gappa-Short-Horror-Stories/dp/B0DNK7S2N4/" target="_blank" rel="noopener" class="btn btn-primary">Buy on Amazon</a>
+            <a href="sample-bg1.pdf" target="_blank" class="btn btn-secondary">Read Sample</a>
+          </div>
+        </article>
+        <article class="card fade-in">
+          <span class="card-badge">Part II</span>
+          <div class="card-cover" style="background:transparent;border:none;padding:0;min-height:400px;">
+            <img src="bg2.jpg" alt="Bhoota Gappa Part 2 Cover" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+          </div>
+          <h3>Bhoota Gappa — Echoes &amp; Embers</h3>
+          <p class="card-meta">Paperback &bull; Hardcover &bull; Kindle</p>
+          <p>Deeper into the darkness, where echoes of the past refuse to fade.</p>
+          <div class="card-actions">
+            <a href="https://www.amazon.in/Bhoota-Gappa-Beloved-Stories-JustUtter/dp/B0F1YPX9VV/" target="_blank" rel="noopener" class="btn btn-primary">Buy on Amazon</a>
+            <a href="sample-bg2.pdf" target="_blank" class="btn btn-secondary">Read Sample</a>
+          </div>
+        </article>
+        <article class="card fade-in">
+          <span class="card-badge">Part III</span>
+          <div class="card-cover" style="background:transparent;border:none;padding:0;min-height:400px;">
+            <img src="bg3.png" alt="Bhoota Gappa Part 3 Cover" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+          </div>
+          <h3>The Burnt Smell of Fresh Ash</h3>
+          <p class="card-meta">Paperback &bull; Hardcover &bull; Kindle</p>
+          <p>Where endings become beginnings, and ash carries the memory of fire.</p>
+          <div class="card-actions">
+            <a href="https://www.amazon.in/BHOOTA-GAPPA-PART-Horror-Stories/dp/B0FS7R8J6Z/" target="_blank" rel="noopener" class="btn btn-primary">Buy on Amazon</a>
+            <a href="sample-bg3.pdf" target="_blank" class="btn btn-secondary">Read Sample</a>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:3rem;">
+        <div class="section-header fade-in"><h3 style="font-size:1.5rem;margin-bottom:1rem;">Special Edition</h3></div>
+        <div class="grid" style="grid-template-columns:1fr;max-width:600px;margin:0 auto;">
+          <article class="card fade-in">
+            <span class="card-badge">Special</span>
+            <div class="card-cover" style="background:transparent;border:none;padding:0;min-height:400px;">
+              <img src="bs4.jpg" alt="Bhoota Gappa Special Edition Cover" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+            </div>
+            <h3>50 Dark Folklore &amp; Ghost Stories</h3>
+            <p class="card-meta">Special Collector's Edition</p>
+            <p>A comprehensive collection of chilling tales from across India and beyond.</p>
+            <div class="card-actions">
+              <a href="https://www.amazon.in/Dark-Folklore-Ghost-Stories-Odisha/dp/B0GDLX6QKS/" target="_blank" rel="noopener" class="btn btn-primary">Buy on Amazon</a>
+              <a href="sample-bs4.docx" target="_blank" class="btn btn-secondary">Read Sample</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Log -->
+  <section id="log">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Bhoota Gappa Research Log</h2>
+        <p class="section-subtitle">Folklore creatures from across India and the Himalayas. Documented, illustrated, and preserved.</p>
+      </div>
+      <div class="fade-in" style="margin-top:3rem;">
+        <div id="folkloreSlider" style="position:relative;overflow:hidden;border-radius:var(--radius);background:var(--surface);max-width:900px;margin:0 auto;">
+          <div id="sliderTrack" style="display:flex;transition:transform 0.5s ease;">
+            <div class="slide" style="min-width:100%;position:relative;"><img src="giant.jpg" alt="Manipur Horror Folklore Creatures" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="kao.jpg" alt="Kao - The Supernatural Bull" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="keiku.jpg" alt="Keibu Keioiba - The Tiger-Man" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="20250702205656.jpg" alt="Yeti - The Ice-Cold Legend" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="20250702205908.jpg" alt="Khyah - The Mischief in the Shadows" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="20250702205955.jpg" alt="Lakhey - The Demon Who Dances" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+            <div class="slide" style="min-width:100%;position:relative;"><img src="nepalhorror.jpg" alt="Nepal Horror Folklore" style="width:100%;height:auto;display:block;border-radius:var(--radius);"></div>
+          </div>
+          <button id="prevSlide" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.7);border:1px solid var(--accent);color:var(--accent);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center;z-index:10;">&#8249;</button>
+          <button id="nextSlide" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.7);border:1px solid var(--accent);color:var(--accent);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.5rem;display:flex;align-items:center;justify-content:center;z-index:10;">&#8250;</button>
+          <div id="slideIndicators" style="position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:0.5rem;z-index:10;">
+            <span class="indicator active" data-slide="0" style="width:10px;height:10px;border-radius:50%;background:var(--accent);cursor:pointer;"></span>
+            <span class="indicator" data-slide="1" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            <span class="indicator" data-slide="2" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            <span class="indicator" data-slide="3" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            <span class="indicator" data-slide="4" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            <span class="indicator" data-slide="5" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+            <span class="indicator" data-slide="6" style="width:10px;height:10px;border-radius:50%;background:var(--border);cursor:pointer;"></span>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="https://www.amazon.in/BHOOTA-GAPPA-PART-Horror-Stories/dp/B0FS7R8J6Z/" target="_blank" rel="noopener" class="btn btn-primary">Explore More in Bhoota Gappa Part 3 <span style="font-size:1.2rem;">&#8594;</span></a>
+        </div>
+      </div>
+      <div style="margin-top:4rem;max-width:800px;margin-left:auto;margin-right:auto;">
+        <div class="card fade-in">
+          <h3>Featured Trailer</h3>
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:1rem;border-radius:8px;background:#000;">
+            <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:8px;" src="https://www.youtube-nocookie.com/embed/kFdc0EeimjY?rel=0" title="Bhoota Gappa Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section id="community">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <div class="fade-in">
+            <h2>Tell Me a Bhoota Gappa</h2>
+            <p class="section-subtitle" style="text-align:left;">Share your true encounter or inherited folklore. Selected entries get featured and win signed copies.</p>
+          </div>
+          <form class="fade-in" style="margin-top:2rem;" id="storyForm">
+            <div class="form-row">
+              <div class="form-group"><label for="fname">Name</label><input type="text" id="fname" name="name" placeholder="Your full name" required></div>
+              <div class="form-group"><label for="region">Region</label><input type="text" id="region" name="region" placeholder="e.g., Odisha, Kolkata"></div>
+            </div>
+            <div class="form-group"><label for="story">Your Story</label><textarea id="story" name="story" placeholder="Write your Bhoota Gappa..." required></textarea></div>
+            <div class="form-group">
+              <label style="display:flex;align-items:center;cursor:pointer;">
+                <input type="checkbox" id="consent" name="consent" required>
+                <span>I confirm this story is mine to share and consent to publication.</span>
+              </label>
+            </div>
+            <div id="formMessage" style="display:none;padding:1rem;border-radius:8px;margin-bottom:1rem;"></div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">Submit Story</button>
+          </form>
+        </div>
+        <aside>
+          <div class="card fade-in">
+            <h3>Reader Spotlight</h3>
+            <p class="card-meta">Every Friday — #JustUtterSpotlight</p>
+            <p>Tag <strong>@JustUtter</strong> and use <strong>#BhootaGappa</strong> to get featured. Community is the echo that keeps folklore alive.</p>
+          </div>
+          <div class="card fade-in">
+            <h3>Submission Guidelines</h3>
+            <ul style="color:var(--muted);line-height:1.8;">
+              <li>Stories should be 200-1000 words</li>
+              <li>Include location and time period</li>
+              <li>Original content only</li>
+              <li>Respectful of cultural traditions</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shop">
+    <div class="container">
+      <div class="section-header fade-in"><h2>Shop</h2><p class="section-subtitle">Exclusive merchandise, signed copies, and collectibles. Bring the folklore home.</p></div>
+      <div style="margin-bottom:4rem;">
+        <h3 class="fade-in" style="margin-bottom:2rem;text-align:center;font-size:1.5rem;">Signed Editions</h3>
+        <div class="grid grid-3">
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;margin-bottom:0.5rem;">&#128218;</div><div>Signed Book Image</div></div></div>
+            <h3>Signed Copy — Bhoota Gappa Part 3</h3>
+            <p class="card-meta">Ships worldwide &bull; Limited Edition</p>
+            <p>Personally signed by Pratiksha Misra with a custom dedication.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Pre-Order Now</a><a href="#" class="btn btn-secondary">Details</a></div>
+          </article>
+        </div>
+      </div>
+      <div style="margin-bottom:4rem;">
+        <h3 class="fade-in" style="margin-bottom:2rem;text-align:center;font-size:1.5rem;">Bhoota Gappa Bookmarks</h3>
+        <div class="grid grid-3">
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128278;</div><div>Bookmark Set Image</div></div></div>
+            <h3>Creature Bookmark Collection</h3><p class="card-meta">Gold Foil &bull; Set of 5</p>
+            <p>Featuring iconic creatures: Chudail, Pishacha, Navagunjara, and more.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Add to Cart</a><a href="#" class="btn btn-secondary">View All</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128278;</div><div>Bookmark Image</div></div></div>
+            <h3>AzaGka Bookmark</h3><p class="card-meta">Limited Edition &bull; Metallic Finish</p>
+            <p>Exclusive AzaGka character design with fire elements.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Add to Cart</a><a href="#" class="btn btn-secondary">Details</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128278;</div><div>Bookmark Image</div></div></div>
+            <h3>Folklore Quotes Bookmarks</h3><p class="card-meta">Set of 3 &bull; Matte Finish</p>
+            <p>Inspirational quotes from the Bhoota Gappa series.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Add to Cart</a><a href="#" class="btn btn-secondary">Details</a></div>
+          </article>
+        </div>
+      </div>
+      <div style="margin-bottom:4rem;">
+        <h3 class="fade-in" style="margin-bottom:2rem;text-align:center;font-size:1.5rem;">Apparel</h3>
+        <div class="grid grid-3">
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128085;</div><div>T-Shirt Image</div></div></div>
+            <h3>Bhoota Gappa Logo Tee</h3><p class="card-meta">Unisex &bull; Premium Cotton &bull; S&ndash;XXL</p>
+            <p>Classic black tee with embossed Bhoota Gappa logo in dark gold.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Select Size</a><a href="#" class="btn btn-secondary">Size Guide</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128085;</div><div>T-Shirt Image</div></div></div>
+            <h3>The Tiger Within Tee</h3><p class="card-meta">Unisex &bull; Organic Cotton &bull; S&ndash;XXL</p>
+            <p>Featuring the mystical weretiger artwork with folklore motifs.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Select Size</a><a href="#" class="btn btn-secondary">Size Guide</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#128085;</div><div>T-Shirt Image</div></div></div>
+            <h3>JustUtter Quotes Collection</h3><p class="card-meta">Unisex &bull; Multiple Designs &bull; S&ndash;XXL</p>
+            <p>Powerful folklore quotes and mantras from the series.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">View Collection</a><a href="#" class="btn btn-secondary">Size Guide</a></div>
+          </article>
+        </div>
+      </div>
+      <div>
+        <h3 class="fade-in" style="margin-bottom:2rem;text-align:center;font-size:1.5rem;">Character Collectibles</h3>
+        <div class="grid grid-3">
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#127917;</div><div>Toy Image</div></div></div>
+            <h3>AzaGka Action Figure</h3><p class="card-meta">Limited Edition &bull; Hand-Painted</p>
+            <p>Detailed 6-inch collectible figure with fire accessories and display stand.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Pre-Order</a><a href="#" class="btn btn-secondary">Gallery</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#127917;</div><div>Toy Image</div></div></div>
+            <h3>Creature Mini Figure Set</h3><p class="card-meta">Set of 5 &bull; Collectible Series</p>
+            <p>Chudail, Pishacha, Navagunjara, and more iconic creatures.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Buy Set</a><a href="#" class="btn btn-secondary">View All</a></div>
+          </article>
+          <article class="card fade-in">
+            <div class="card-cover" style="background:linear-gradient(135deg,rgba(184,148,44,0.1),rgba(138,109,31,0.05));display:flex;align-items:center;justify-content:center;min-height:300px;border:2px dashed var(--border);"><div style="text-align:center;color:var(--muted);"><div style="font-size:3rem;">&#127917;</div><div>Toy Image</div></div></div>
+            <h3>Sibling Squad Bundle</h3><p class="card-meta">Complete Set &bull; Special Edition</p>
+            <p>All seven siblings from Shikaar Nagar in one collector's box.</p>
+            <div class="card-actions"><a href="#" class="btn btn-primary">Pre-Order Bundle</a><a href="#" class="btn btn-secondary">Details</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="fade-in">
+          <h2>About the Author</h2>
+          <p>Pratiksha Misra is a product leader and the creator of <em>Bhoota Gappa</em>, a multi&#8209;part horror anthology rooted in Indian folklore. She runs the JustUtter platform to spotlight storytellers and resurrect forgotten myths.</p>
+          <p>Through meticulous research and evocative storytelling, she bridges the gap between ancient wisdom and modern horror, keeping cultural narratives alive for new generations.</p>
+          <div style="display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;">
+            <a href="#media-coverage" class="btn btn-primary">Media &amp; Coverage</a>
+            <a href="mailto:pratiksha@justutter.com" class="btn btn-secondary">Contact Author</a>
+            <a href="https://pratikshamisra.com" target="_blank" rel="noopener" class="btn btn-secondary">Visit Website</a>
+          </div>
+        </div>
+        <aside>
+          <div class="card fade-in">
+            <h3>Appearances &amp; Events</h3>
+            <ul style="color:var(--muted);line-height:2;">
+              <li>World Book Fair, New Delhi (2025, 2026)</li>
+              <li>Goa Book Festival (2025, 2026)</li>
+            </ul>
+            <p style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+              <strong style="color:var(--text);">For exclusive pictures and videos</strong><br>
+              Follow: <a href="https://www.instagram.com/thoughtswithinnocence" target="_blank" rel="noopener" style="color:var(--accent);">@thoughtswithinnocence</a>
+            </p>
+          </div>
+          <div class="card fade-in" id="media-coverage">
+            <h3>Media Coverage</h3>
+            <p class="card-meta">Award-Winning Storyteller</p>
+            <p style="margin-bottom:1rem;">Recognized for exceptional narrative craft and cultural storytelling.</p>
+            <p style="margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+              <strong style="color:var(--text);">Exclusive interviews:</strong><br>
+              <a href="https://www.justutter.com/2024/11/interview-with-author-of-bhoota-gappa.html" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">JustUtter Interview with Author of Bhoota Gappa</a>
+            </p>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+              <a href="https://writertoday.in/web-series-worthy-storyteller-awards-s3/1487/" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">Web Series Worthy Storyteller Award</a>
+              <a href="https://www.delhiwire.com/top-50-most-influential-authors-of-2025/11158/" target="_blank" rel="noopener" class="btn btn-secondary" style="width:100%;">Top 50 Most Influential Authors of 2025</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:1rem;"><span class="logo-dot"></span><span>Bhoota Gappa</span></div>
+          <p style="color:var(--muted);max-width:400px;">&copy; <span id="year"></span> JustUtter. All rights reserved.<br>Made with devotion &mdash; and a little fear.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1rem;font-size:1rem;">Follow</h3>
+          <div class="footer-links">
+            <a href="https://www.instagram.com/thoughtswithinnocence" target="_blank" rel="noopener">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="https://www.youtube.com/watch?v=kFdc0EeimjY" target="_blank" rel="noopener">YouTube</a>
+            <a href="#">Medium</a>
+          </div>
+          <div class="footer-links" style="margin-top:1.5rem;">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>Preserving folklore, one story at a time.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // GA Tracking
+    document.querySelectorAll('nav a, .nav-links a').forEach(function(link){
+      link.addEventListener('click', function(){
+        gtag('event','navigation_click',{event_category:'Navigation',event_label:this.textContent.trim()});
+      });
+    });
+    document.querySelectorAll('.btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        gtag('event','cta_click',{event_category:'CTA',event_label:this.textContent.trim()});
+      });
+    });
+    document.querySelectorAll('a[href^="http"]').forEach(function(link){
+      link.addEventListener('click', function(){
+        var url=this.href, label=this.textContent.trim()||url;
+        if(/amazon|flipkart|buy|order|shop/i.test(url+' '+label)) gtag('event','purchase_intent',{event_category:'Ecommerce',event_label:label});
+        gtag('event','outbound_click',{event_category:'Outbound Link',event_label:label,transport_type:'beacon'});
+      });
+    });
+    var sectionObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          gtag('event','section_view',{event_category:'Scroll',event_label:entry.target.id||'section'});
+          sectionObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.3});
+    document.querySelectorAll('section').forEach(function(s){sectionObserver.observe(s);});
+
+    // Mobile menu
+    var menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',function(){menuToggle.classList.toggle('active');navLinks.classList.toggle('active');});
+    navLinks.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click',function(){menuToggle.classList.remove('active');navLinks.classList.remove('active');});
+    });
+
+    // Fade-in
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+    },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.fade-in').forEach(function(el){observer.observe(el);});
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+      anchor.addEventListener('click',function(e){
+        e.preventDefault();
+        var target=document.querySelector(this.getAttribute('href'));
+        if(target){window.scrollTo({top:target.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'});}
+      });
+    });
+
+    // Scroll indicator
+    var scrolled=false;
+    window.addEventListener('scroll',function(){
+      if(!scrolled&&window.scrollY>100){var ind=document.querySelector('.scroll-indicator');if(ind)ind.style.opacity='0';scrolled=true;}
+    });
+
+    // Slider
+    var currentSlide=0,sliderTrack=document.getElementById('sliderTrack'),
+      slides=document.querySelectorAll('.slide'),indicators=document.querySelectorAll('.indicator'),
+      prevBtn=document.getElementById('prevSlide'),nextBtn=document.getElementById('nextSlide'),
+      totalSlides=slides.length;
+    function updateSlider(){
+      sliderTrack.style.transform='translateX(-'+(currentSlide*100)+'%)';
+      indicators.forEach(function(ind,i){
+        ind.style.background=i===currentSlide?'var(--accent)':'var(--border)';
+        ind.classList.toggle('active',i===currentSlide);
+      });
+    }
+    function nextSlide(){currentSlide=(currentSlide+1)%totalSlides;updateSlider();}
+    function prevSlide(){currentSlide=(currentSlide-1+totalSlides)%totalSlides;updateSlider();}
+    if(nextBtn)nextBtn.addEventListener('click',nextSlide);
+    if(prevBtn)prevBtn.addEventListener('click',prevSlide);
+    indicators.forEach(function(ind){ind.addEventListener('click',function(){currentSlide=parseInt(this.getAttribute('data-slide'));updateSlider();});});
+    var autoplay=setInterval(nextSlide,5000);
+    var slider=document.getElementById('folkloreSlider');
+    if(slider){
+      slider.addEventListener('mouseenter',function(){clearInterval(autoplay);});
+      slider.addEventListener('mouseleave',function(){autoplay=setInterval(nextSlide,5000);});
+    }
+    document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')prevSlide();if(e.key==='ArrowRight')nextSlide();});
+
+    // Story form
+    var storyForm=document.getElementById('storyForm');
+    if(storyForm){
+      storyForm.addEventListener('submit',async function(e){
+        e.preventDefault();
+        var submitBtn=document.getElementById('submitBtn'),formMessage=document.getElementById('formMessage');
+        var formData={name:document.getElementById('fname').value,region:document.getElementById('region').value,story:document.getElementById('story').value,consent:document.getElementById('consent').checked,timestamp:new Date().toISOString()};
+        submitBtn.disabled=true;submitBtn.textContent='Submitting...';
+        try{
+          var response=await fetch('https://formspree.io/f/xojnjpjy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(formData)});
+          if(response.ok){
+            gtag('event','story_submission',{event_category:'Form',event_label:'Story Submitted'});
+            formMessage.style.display='block';formMessage.style.background='rgba(184,148,44,0.1)';formMessage.style.border='1px solid var(--accent)';formMessage.style.color='var(--accent)';
+            formMessage.textContent='&#10003; Your story has been submitted successfully!';
+            storyForm.reset();setTimeout(function(){formMessage.style.display='none';},5000);
+          }else{throw new Error('failed');}
+        }catch(err){
+          formMessage.style.display='block';formMessage.style.background='rgba(200,50,50,0.1)';formMessage.style.border='1px solid #c83232';formMessage.style.color='#ff6b6b';
+          formMessage.textContent='&#10007; Something went wrong. Please email your story to pratiksha@justutter.com';
+        }finally{submitBtn.disabled=false;submitBtn.textContent='Submit Story';}
+      });
+    }
+  </script>
+
+  <!-- ═══════════════════ ASHVATH CHATBOT ═══════════════════ -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════
+   ASHVATH · BHOOTA GAPPA DESIGN SYSTEM
+   bhootagappa.com palette
+═══════════════════════════════════════ */
+#ag-root *,#ag-root *::before,#ag-root *::after{box-sizing:border-box;margin:0;padding:0;}
+#ag-root{
+  --bg:#09080a;--bgc:#100e12;--bgr:#16131a;
+  --gold:#c9a84c;--golds:rgba(201,168,76,.15);--goldd:#7a6128;
+  --blood:#8b1e1e;--bloodd:rgba(139,30,30,.28);
+  --ash:#e5d9c4;--ashd:#9a8e7a;
+  --bdr:rgba(201,168,76,.18);--bdron:rgba(201,168,76,.52);
+  --wolf:#2e1f3e;
+  --fh:'Playfair Display',Georgia,serif;
+  --fb:'Lora',Georgia,serif;--fi:'Inter',system-ui,sans-serif;
+  --fm:'Space Mono',monospace;
+  font-family:var(--fb);
+  position:fixed;bottom:24px;right:24px;z-index:999999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+/* Toast */
+#ag-toast{
+  background:var(--bgc);border:1px solid var(--bdron);border-radius:8px;
+  padding:13px 38px 13px 14px;max-width:256px;
+  display:none;gap:10px;align-items:flex-start;
+  box-shadow:0 8px 36px rgba(0,0,0,.75),0 0 18px rgba(201,168,76,.06);
+  cursor:pointer;position:relative;
+  animation:agTI .45s cubic-bezier(.16,1,.3,1) forwards;
+}
+#ag-toast.show{display:flex;}
+#ag-toast::before{content:'';position:absolute;top:-1px;left:14px;right:14px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:2px;}
+.ag-tav{width:36px;height:36px;flex-shrink:0;
+  background:radial-gradient(circle,var(--wolf),#110d16);
+  border:1px solid var(--bdron);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  animation:agWP 3s ease-in-out infinite;}
+@keyframes agWP{0%,100%{box-shadow:0 0 7px rgba(201,168,76,.3);}50%{box-shadow:0 0 20px rgba(201,168,76,.75);}}
+@keyframes agTI{from{opacity:0;transform:translateY(14px)scale(.95);}to{opacity:1;transform:translateY(0)scale(1);}}
+.ag-tb{display:flex;flex-direction:column;gap:3px;}
+.ag-tn{font-family:var(--fh);font-size:12px;color:var(--gold);font-weight:700;}
+.ag-tm{font-size:12px;color:var(--ashd);line-height:1.5;font-style:italic;}
+.ag-td{position:absolute;top:8px;right:9px;background:none;border:none;color:var(--ashd);
+  font-size:13px;cursor:pointer;line-height:1;padding:2px 4px;}
+.ag-td:hover{color:var(--ash);}
+/* Launcher */
+#ag-btn{width:56px;height:56px;
+  background:radial-gradient(circle at 40% 40%,var(--wolf),#0e0b14);
+  border:2px solid var(--bdron);border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:26px;position:relative;
+  box-shadow:0 6px 28px rgba(0,0,0,.6),0 0 0 0 rgba(201,168,76,.4);
+  animation:agRing 3.5s ease-out infinite;transition:transform .2s;}
+#ag-btn:hover{transform:scale(1.07);}
+@keyframes agRing{0%{box-shadow:0 6px 28px rgba(0,0,0,.6),0 0 0 0 rgba(201,168,76,.4);}
+  65%{box-shadow:0 6px 28px rgba(0,0,0,.6),0 0 0 13px rgba(201,168,76,0);}
+  100%{box-shadow:0 6px 28px rgba(0,0,0,.6),0 0 0 0 rgba(201,168,76,0);}}
+#ag-badge{position:absolute;top:-3px;right:-3px;width:17px;height:17px;
+  background:var(--blood);border:2px solid var(--bg);border-radius:50%;
+  font-family:var(--fm);font-size:9px;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  animation:agBP .3s cubic-bezier(.16,1,.3,1);}
+@keyframes agBP{from{transform:scale(0);}to{transform:scale(1);}}
+/* Panel */
+#ag-panel{
+  position:fixed;bottom:92px;right:24px;
+  width:min(420px,95vw);height:min(640px,87vh);
+  display:flex;flex-direction:column;
+  background:var(--bgc);border:1px solid var(--bdron);border-radius:8px;
+  box-shadow:0 22px 72px rgba(0,0,0,.88),0 0 32px rgba(201,168,76,.04);
+  overflow:hidden;
+  transform:scale(.93)translateY(14px);opacity:0;pointer-events:none;
+  transition:all .3s cubic-bezier(.16,1,.3,1);z-index:999998;}
+#ag-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:5;
+  background:linear-gradient(90deg,transparent,var(--gold) 35%,var(--gold) 65%,transparent);}
+#ag-panel.open{transform:scale(1)translateY(0);opacity:1;pointer-events:all;}
+/* Header */
+#ag-hdr{padding:13px 14px 11px;
+  background:linear-gradient(180deg,rgba(46,31,62,.5) 0%,transparent 100%);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;gap:11px;flex-shrink:0;z-index:4;position:relative;}
+.ag-hav{width:40px;height:40px;flex-shrink:0;
+  background:radial-gradient(circle,var(--wolf),#110d16);
+  border:1px solid var(--bdron);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  animation:agWP 4s ease-in-out infinite;}
+.ag-hi{flex:1;}
+.ag-hn{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.03em;}
+.ag-hs{font-size:11px;color:var(--ashd);font-style:italic;margin-top:1px;}
+.ag-ha{display:flex;gap:6px;align-items:center;}
+#ag-uid{font-family:var(--fm);font-size:9px;color:var(--goldd);
+  background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);padding:3px 7px;letter-spacing:.07em;}
+.ag-hb{background:none;border:1px solid var(--bdr);color:var(--ashd);font-size:12px;
+  width:27px;height:27px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border-radius:3px;transition:all .2s;}
+.ag-hb:hover{border-color:var(--gold);color:var(--gold);}
+/* DB bar */
+#ag-db{display:flex;align-items:center;gap:6px;padding:4px 14px;
+  font-family:var(--fm);font-size:9px;letter-spacing:.08em;
+  color:rgba(154,142,122,.55);background:rgba(0,0,0,.28);font-family:var(--fi);
+  border-bottom:1px solid rgba(201,168,76,.06);flex-shrink:0;}
+.ag-dd{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ag-dd.ok{background:#4ade80;box-shadow:0 0 5px #4ade80;}
+.ag-dd.saving{background:#f59e0b;animation:agLP 1s ease-in-out infinite;}
+.ag-dd.err{background:#f87171;}
+@keyframes agLP{0%,100%{opacity:1;}50%{opacity:.3;}}
+/* Onboard */
+#ag-ob{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px;gap:14px;}
+.ag-os{font-size:40px;animation:agWP 3s ease-in-out infinite;}
+.ag-ot{font-family:var(--fh);font-size:19px;color:var(--gold);text-align:center;}
+.ag-od{font-size:15px;color:#b8a990;text-align:center;line-height:1.75;font-style:italic;}
+.ag-sep{width:100%;height:1px;background:var(--bdr);}
+.ag-ol{font-family:var(--fm);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--goldd);align-self:flex-start;}
+.ag-oi{width:100%;background:var(--bgr);border:1px solid var(--bdr);color:var(--ash);
+  font-family:var(--fb);font-size:15px;padding:11px 13px;outline:none;border-radius:3px;transition:border-color .2s;}
+.ag-oi:focus{border-color:var(--bdron);}
+.ag-oi::placeholder{color:rgba(154,142,122,.35);font-style:italic;}
+.ag-langs{display:flex;gap:7px;flex-wrap:wrap;align-self:flex-start;}
+.ag-lc{font-family:var(--fm);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ashd);border:1px solid var(--bdr);padding:5px 11px;cursor:pointer;
+  transition:all .2s;border-radius:2px;background:transparent;}
+.ag-lc.sel{background:var(--golds);border-color:var(--gold);color:var(--gold);}
+.ag-ob-btn{width:100%;background:linear-gradient(135deg,var(--blood),#4a0d0d);
+  border:1px solid rgba(139,30,30,.6);color:var(--ash);font-family:var(--fh);font-size:15px;
+  padding:12px;cursor:pointer;border-radius:3px;letter-spacing:.04em;transition:all .25s;position:relative;overflow:hidden;}
+.ag-ob-btn:hover{box-shadow:0 0 22px rgba(139,30,30,.55);}
+.ag-oc{font-size:11px;color:rgba(154,142,122,.42);text-align:center;line-height:1.6;}
+/* Chips */
+#ag-chips{padding:7px 11px;display:none;gap:5px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(201,168,76,.07);flex-shrink:0;background:rgba(0,0,0,.18);}
+.ag-chip{font-family:var(--fm);font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ashd);border:1px solid rgba(201,168,76,.18);padding:4px 8px;cursor:pointer;
+  border-radius:2px;transition:all .2s;white-space:nowrap;background:transparent;}
+.ag-chip:hover{background:var(--golds);border-color:var(--gold);color:var(--gold);}
+/* Messages */
+#ag-msgs{flex:1;overflow-y:auto;padding:16px 13px;display:none;flex-direction:column;gap:13px;scroll-behavior:smooth;}
+#ag-msgs::-webkit-scrollbar{width:3px;}
+#ag-msgs::-webkit-scrollbar-thumb{background:rgba(201,168,76,.18);}
+.ag-mr{display:flex;gap:9px;animation:agMI .3s cubic-bezier(.16,1,.3,1);}
+@keyframes agMI{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+.ag-mr.user{flex-direction:row-reverse;}
+.ag-mr.sys{justify-content:center;}
+.ag-av{width:30px;height:30px;flex-shrink:0;border:1px solid var(--bdr);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:14px;background:var(--bgr);margin-top:2px;}
+.ag-mr.user .ag-av{background:rgba(139,30,30,.2);border-color:var(--bloodd);}
+.ag-bl{max-width:calc(100% - 43px);padding:11px 14px;font-size:15px;line-height:1.78;border-radius:4px;}
+.ag-mr.bot .ag-bl{background:#1c1820;border:1px solid rgba(201,168,76,.22);border-left:3px solid var(--gold);color:#ede3d0;font-family:var(--fi);}
+.ag-mr.user .ag-bl{background:rgba(139,30,30,.18);border:1px solid rgba(139,30,30,.4);color:#ede3d0;text-align:right;font-family:var(--fi);}
+.ag-mr.sys .ag-bl{background:rgba(201,168,76,.05);border:1px dashed rgba(201,168,76,.18);
+  color:var(--ashd);font-size:12px;font-style:italic;text-align:center;max-width:100%;}
+.ag-bl strong{color:#d4a94e;font-weight:600;}
+.ag-bl em{color:var(--ashd);}
+.ag-bl a{color:var(--gold);text-underline-offset:3px;}
+/* Story card */
+.ag-sc{margin-top:8px;background:rgba(201,168,76,.06);border:1px solid var(--bdr);padding:10px 12px;border-radius:3px;}
+.ag-sc-t{font-family:var(--fh);font-size:13px;color:var(--gold);margin-bottom:4px;}
+.ag-sc-d{font-size:13px;color:var(--ashd);line-height:1.6;font-style:italic;}
+.ag-sc-l{display:inline-block;margin-top:6px;font-family:var(--fm);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--blood);border:1px solid var(--bloodd);
+  padding:3px 9px;border-radius:2px;text-decoration:none;transition:all .2s;}
+.ag-sc-l:hover{background:var(--bloodd);color:var(--ash);}
+.ag-mts{font-family:var(--fi);font-size:10px;color:rgba(154,142,122,.38);margin-top:4px;display:block;}
+.ag-mr.user .ag-mts{text-align:right;}
+/* Typing */
+.ag-td2{display:flex;gap:5px;align-items:center;padding:12px 13px;
+  background:var(--bgr);border:1px solid var(--bdr);border-left:3px solid var(--goldd);border-radius:3px;}
+.ag-td2 span{width:6px;height:6px;background:var(--goldd);border-radius:50%;animation:agTD 1.2s ease-in-out infinite;}
+.ag-td2 span:nth-child(2){animation-delay:.15s;}
+.ag-td2 span:nth-child(3){animation-delay:.3s;}
+@keyframes agTD{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-5px);opacity:1;}}
+.ag-warn{width:100%;background:rgba(139,30,30,.2);border:1px solid rgba(220,60,60,.4);
+  padding:9px 12px;border-radius:3px;font-size:13px;color:#f4a8a8;font-style:italic;animation:agMI .3s ease;}
+/* Book panel */
+#ag-bp{display:none;flex-direction:column;background:var(--bgc);
+  border-top:1px solid var(--bdr);flex-shrink:0;max-height:200px;overflow-y:auto;}
+#ag-bp.open{display:flex;}
+#ag-bp::-webkit-scrollbar{width:3px;}
+#ag-bp::-webkit-scrollbar-thumb{background:rgba(201,168,76,.18);}
+.ag-bph{padding:7px 13px;font-family:var(--fm);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--goldd);border-bottom:1px solid var(--bdr);
+  background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:space-between;}
+.ag-bpc{background:none;border:none;color:var(--ashd);cursor:pointer;font-size:13px;}
+.ag-bpi{display:flex;align-items:center;gap:9px;padding:9px 13px;
+  border-bottom:1px solid rgba(201,168,76,.07);cursor:pointer;
+  transition:background .2s;text-decoration:none;}
+.ag-bpi:hover{background:var(--golds);}
+.ag-bpico{font-size:18px;flex-shrink:0;}
+.ag-bptt{font-family:var(--fh);font-size:12px;color:var(--gold);}
+.ag-bpts{font-size:11px;color:var(--ashd);font-style:italic;}
+.ag-bpa{margin-left:auto;color:var(--goldd);font-size:15px;}
+/* Input */
+#ag-iz{border-top:1px solid var(--bdr);background:rgba(7,6,9,.98);flex-shrink:0;padding:9px 11px 11px;display:none;}
+#ag-lr{display:flex;align-items:center;gap:5px;margin-bottom:7px;}
+#ag-lr .ag-ll{font-family:var(--fm);font-size:9px;color:var(--ashd);letter-spacing:.1em;text-transform:uppercase;}
+.ag-lt{font-family:var(--fm);font-size:9px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ashd);background:transparent;border:1px solid rgba(201,168,76,.18);
+  padding:3px 7px;cursor:pointer;transition:all .2s;border-radius:2px;}
+.ag-lt.on{background:rgba(201,168,76,.18);border-color:var(--gold);color:var(--gold);font-weight:600;}
+#ag-ir{display:flex;gap:6px;align-items:flex-end;}
+#ag-in{flex:1;background:var(--bgr);border:1px solid var(--bdr);color:var(--ash);
+  font-family:var(--fb);font-size:14px;padding:9px 12px;resize:none;
+  min-height:40px;max-height:115px;line-height:1.55;outline:none;border-radius:3px;transition:border-color .2s;}
+#ag-in:focus{border-color:var(--bdron);}
+#ag-in::placeholder{color:rgba(154,142,122,.45);font-style:italic;font-family:var(--fi);}
+#ag-snd{width:40px;height:40px;flex-shrink:0;background:linear-gradient(135deg,var(--blood),#4a0d0d);
+  border:1px solid rgba(139,30,30,.6);color:var(--ash);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:3px;transition:all .2s;}
+#ag-snd:hover{box-shadow:0 0 15px rgba(139,30,30,.5);}
+#ag-ft{text-align:center;padding:4px 11px 6px;flex-shrink:0;
+  font-family:var(--fm);font-size:9px;letter-spacing:.07em;
+  color:rgba(154,142,122,.2);border-top:1px solid rgba(201,168,76,.05);display:none;}
+/* Email modal */
+#ag-email-modal{display:none;position:absolute;inset:0;background:rgba(10,8,13,.92);
+  z-index:20;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;backdrop-filter:blur(4px);}
+#ag-email-modal.show{display:flex;}
+.ag-em-t{font-family:var(--fh);font-size:17px;color:var(--gold);text-align:center;}
+.ag-em-d{font-family:var(--fi,sans-serif);font-size:14px;color:#b8a990;text-align:center;line-height:1.7;}
+.ag-em-i{width:100%;background:#1c1820;border:1px solid rgba(201,168,76,.25);color:#ede3d0;
+  font-family:var(--fi,sans-serif);font-size:15px;padding:11px 13px;outline:none;border-radius:4px;transition:border-color .2s;}
+.ag-em-i:focus{border-color:var(--bdron);}
+.ag-em-i::placeholder{color:rgba(154,142,122,.4);}
+.ag-em-btn{width:100%;background:linear-gradient(135deg,var(--blood),#4a0d0d);
+  border:1px solid rgba(139,30,30,.6);color:#ede3d0;font-family:var(--fi,sans-serif);font-weight:600;
+  font-size:14px;padding:11px;cursor:pointer;border-radius:4px;transition:all .25s;}
+.ag-em-btn:hover{box-shadow:0 0 18px rgba(139,30,30,.5);}
+.ag-em-skip{background:none;border:none;color:rgba(154,142,122,.5);font-family:var(--fi,sans-serif);
+  font-size:12px;cursor:pointer;margin-top:2px;}
+.ag-em-skip:hover{color:var(--ashd);}
+/* Writing mode indicator */
+.ag-writing-badge{display:inline-block;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);
+  color:var(--gold);font-family:var(--fi,sans-serif);font-size:10px;font-weight:600;
+  padding:2px 8px;border-radius:3px;letter-spacing:.04em;margin-bottom:6px;}
+/* Language test strip */
+#ag-lang-chips{display:none;padding:5px 11px 6px;gap:5px;flex-wrap:wrap;align-items:center;
+  border-bottom:1px solid rgba(201,168,76,.07);background:rgba(0,0,0,.12);flex-shrink:0;}
+#ag-lang-chips.show{display:flex;}
+.ag-ltest-label{font-family:var(--fi,sans-serif);font-size:10px;color:rgba(154,142,122,.45);
+  letter-spacing:.04em;white-space:nowrap;flex-shrink:0;}
+.ag-chip.ag-ltest{font-size:10px;padding:3px 8px;opacity:.7;}
+.ag-chip.ag-ltest:hover{opacity:1;}
+@media(max-width:480px){
+  #ag-panel{width:100vw;height:100vh;bottom:0;right:0;border-radius:0;}
+  #ag-root{bottom:16px;right:16px;}
+}
+  </style>
+<div id="ag-root">
+  <div id="ag-toast">
+    <button class="ag-td">✕</button>
+    <div class="ag-tav">🐺</div>
+    <div class="ag-tb">
+      <div class="ag-tn">Ashvath</div>
+      <div class="ag-tm">I have been waiting, child… The stories need to be told.</div>
+    </div>
+  </div>
+  <div style="position:relative;align-self:flex-end;">
+    <button id="ag-btn">🐺</button>
+    <div id="ag-badge">1</div>
+  </div>
+  <div id="ag-panel">
+    <div id="ag-hdr">
+      <div class="ag-hav">🐺</div>
+      <div class="ag-hi">
+        <div class="ag-hn">Ashvath</div>
+        <div class="ag-hs">Spirit of Bhoota Gappa · JustUtter.com</div>
+      </div>
+      <div class="ag-ha">
+        <div id="ag-uid">GUEST</div>
+        <button class="ag-hb" title="Browse Books">📖</button>
+        <button class="ag-hb" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="ag-db"><div class="ag-dd ok" id="ag-dot"></div><span id="ag-dbl">FIREBASE READY</span></div>
+
+    <!-- Onboard -->
+    <div id="ag-ob">
+      <div class="ag-os">🐺</div>
+      <div class="ag-ot">I am Ashvath</div>
+      <div class="ag-od" id="ag-od">The wolf who walks between worlds.<br>The father who never truly left.</div>
+      <div class="ag-sep"></div>
+      <div class="ag-ol">Your Name or Alias</div>
+      <input class="ag-oi" id="ag-name" type="text" placeholder="What do they call you?" maxlength="40">
+      <div class="ag-ol">Speak to me in</div>
+      <div class="ag-langs">
+        <div class="ag-lc sel" data-lang="English">English</div>
+        <div class="ag-lc" data-lang="Hindi">हिंदी</div>
+        <div class="ag-lc" data-lang="Odia">ଓଡ଼ିଆ</div>
+        <div class="ag-lc" data-lang="Hinglish">Hinglish</div>
+      </div>
+      <div class="ag-ol">Your Email <span style="font-family:var(--fi,sans-serif);font-size:10px;color:rgba(154,142,122,.5);letter-spacing:0;text-transform:none;font-weight:400;">(optional — for author replies)</span></div>
+      <input class="ag-oi" id="ag-email" type="email" placeholder="your@email.com" maxlength="100">
+      <button class="ag-ob-btn">Step Into the Darkness ➤</button>
+      <div class="ag-oc">Conversations stored in Firebase · Email only used if you request author contact.<br>Respectful storytelling only — Ashvath watches.</div>
+    </div>
+
+    <!-- Chips -->
+    <div id="ag-chips">
+      <div class="ag-chip">👁 Story</div>
+      <div class="ag-chip">🛒 Buy Books</div>
+      <div class="ag-chip">✍ Write</div>
+      <div class="ag-chip">🕯 Share Mine</div>
+      <div class="ag-chip">👤 Author</div>
+      <div class="ag-chip">✉ Email Author</div>
+    </div>
+    <!-- Language test chips — shown only after onboarding -->
+    <div id="ag-lang-chips">
+      <div class="ag-ltest-label">Test language:</div>
+      <div class="ag-chip ag-ltest">हिंदी में बोलो</div>
+      <div class="ag-chip ag-ltest">ଓଡ଼ିଆରେ କୁହ</div>
+      <div class="ag-chip ag-ltest">Hinglish mein bolo</div>
+      <div class="ag-chip ag-ltest">Switch to English</div>
+    </div>
+
+    <!-- Messages -->
+    <div id="ag-msgs"></div>
+
+    <!-- Book panel — REAL LINKS from bhootagappa.com -->
+    <div id="ag-bp">
+      <div class="ag-bph">
+        <span>📚 Bhoota Gappa — Buy Now</span>
+        <button class="ag-bpc">✕</button>
+      </div>
+      <!-- BOOK LINKS — All real Amazon India links -->
+      <a class="ag-bpi" href="https://www.amazon.in/Dark-Folklore-Ghost-Stories-Odisha/dp/B0GQNBX1RH/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🌟</div>
+        <div>
+          <div class="ag-bptt">Newest — Dark Folklore &amp; Ghost Stories of Odisha</div>
+          <div class="ag-bpts">Latest Release · Paperback · Amazon India</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://www.amazon.in/BHOOTA-GAPPA-PART-Horror-Stories/dp/B0FS7R8J6Z/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🌿</div>
+        <div>
+          <div class="ag-bptt">Part III — The Burnt Smell of Fresh Ash</div>
+          <div class="ag-bpts">Paperback · Hardcover · Kindle · Amazon India</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://www.amazon.in/Bhoota-Gappa-Beloved-Stories-JustUtter/dp/B0F2N8V2YQ/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🔥</div>
+        <div>
+          <div class="ag-bptt">Part II — Echoes &amp; Embers (Beloved Stories)</div>
+          <div class="ag-bpts">Paperback · Hardcover · Kindle · Amazon India</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://www.amazon.in/Bhoota-Gappa-Short-Horror-Stories/dp/B0DNK7S2N4/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🌑</div>
+        <div>
+          <div class="ag-bptt">Part I — Untold Folklore (Short Horror Stories)</div>
+          <div class="ag-bpts">Paperback · Hardcover · Kindle · Amazon India</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://www.amazon.in/%E0%A4%AD%E0%A5%82%E0%A4%A4%E0%A4%BE-%E0%A4%97%E0%A4%AA%E0%A5%8D%E0%A4%AA%E0%A4%BE-Bhoota-Gappa-%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%81/dp/9392445873/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🇮🇳</div>
+        <div>
+          <div class="ag-bptt">भूता गप्पा — Hindi Edition (कहानियाँ)</div>
+          <div class="ag-bpts">हिंदी · Paperback · Amazon India</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://www.amazon.com/Bhoota-Gappa-Horror-Stories-JustUtter-ebook/dp/B0DH3R36J9/" target="_blank" rel="noopener">
+        <div class="ag-bpico">🇺🇸</div>
+        <div>
+          <div class="ag-bptt">Kindle Edition — Amazon US</div>
+          <div class="ag-bpts">Available on Amazon.com worldwide</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <a class="ag-bpi" href="https://notionpress.com/read/bhoota-gappa" target="_blank" rel="noopener">
+        <div class="ag-bpico">📗</div>
+        <div>
+          <div class="ag-bptt">Notion Press Edition</div>
+          <div class="ag-bpts">notionpress.com/read/bhoota-gappa</div>
+        </div>
+        <div class="ag-bpa">↗</div>
+      </a>
+      <!-- END BOOK LINKS -->
+    </div>
+
+    <!-- Input -->
+    <div id="ag-iz">
+      <div id="ag-lr">
+        <span class="ag-ll">Language:</span>
+        <button class="ag-lt on" data-lang="English">EN</button>
+        <button class="ag-lt">हि</button>
+        <button class="ag-lt" data-lang="Odia">OD</button>
+        <button class="ag-lt" data-lang="Hinglish">HE</button>
+      </div>
+      <div id="ag-ir">
+        <textarea id="ag-in" placeholder="Speak to the wolf…" rows="1" oninput="agR(this)"></textarea>
+        <button id="ag-snd">➤</button>
+      </div>
+    </div>
+    <div id="ag-ft">BHOOTAGAPPA.COM · JUSTUTTER.COM · ASHVATH WATCHES OVER YOU</div>
+
+    <!-- Email collection modal -->
+    <div id="ag-email-modal">
+      <div style="font-size:36px;animation:agWP 3s ease-in-out infinite;">✉</div>
+      <div class="ag-em-t">One Last Thing…</div>
+      <div class="ag-em-d">Would you like Pratiksha to be able to reply to your question personally?<br>Leave your email and she may reach out.</div>
+      <input class="ag-em-i" id="ag-modal-email" type="email" placeholder="your@email.com">
+      <button class="ag-em-btn">Send to Pratiksha</button>
+      <button class="ag-em-skip">No thanks, close chat</button>
+    </div>
+  </div>
+</div>
+  <script src="ashvath.js"></script>
+  <!-- ══════════════════════════════════════════════════════ -->
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!-- Ashvath Widget -->
+<link href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Lora:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap' rel='stylesheet'/>
+
+<style type='text/css'>
+/*<![CDATA[*/
+#ag-root, #ag-root * { box-sizing: border-box; }
+#ag-root{
+  --bg:#100e12; --panel:#16131a; --gold:#c9a84c; --text:#e5d9c4; --muted:#9a8e7a; --blood:#8b1e1e;
+  font-family:'Inter',sans-serif; position:fixed; right:24px; bottom:24px; z-index:999999;
+}
+#ag-btn{
+  width:56px; height:56px; border-radius:50%; border:2px solid rgba(201,168,76,.5);
+  background:radial-gradient(circle at 40% 40%, #2e1f3e, #0e0b14);
+  color:#fff; font-size:26px; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+#ag-panel{
+  position:absolute; right:0; bottom:72px; width:min(390px,92vw); height:min(620px,82vh);
+  background:var(--bg); color:var(--text); border:1px solid rgba(201,168,76,.35); border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6); display:none; overflow:hidden;
+}
+#ag-panel.open{ display:flex; flex-direction:column; }
+#ag-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; border-bottom:1px solid rgba(201,168,76,.18);
+  background:linear-gradient(180deg, rgba(46,31,62,.45), transparent);
+}
+#ag-title{ font-family:'Playfair Display',serif; color:var(--gold); font-size:16px; font-weight:700; }
+#ag-sub{ color:var(--muted); font-size:11px; margin-top:2px; }
+.ag-icon-btn{
+  background:none; border:1px solid rgba(201,168,76,.18); color:var(--muted);
+  width:28px; height:28px; border-radius:4px; cursor:pointer;
+}
+.ag-icon-btn:hover{ color:var(--gold); border-color:var(--gold); }
+#ag-body{ flex:1; display:flex; flex-direction:column; min-height:0; }
+#ag-onboard{ padding:18px; display:flex; flex-direction:column; gap:12px; }
+.ag-label{ font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6128; }
+.ag-input, #ag-input{
+  width:100%; background:var(--panel); color:var(--text); border:1px solid rgba(201,168,76,.18);
+  border-radius:4px; padding:11px 12px; outline:none;
+}
+.ag-input:focus, #ag-input:focus{ border-color:rgba(201,168,76,.45); }
+#ag-enter{
+  background:linear-gradient(135deg, var(--blood), #4a0d0d); color:#fff; border:0; border-radius:4px;
+  padding:12px; cursor:pointer; font-family:'Playfair Display',serif;
+}
+#ag-messages{
+  flex:1; overflow:auto; padding:14px; display:none; flex-direction:column; gap:12px;
+}
+.ag-msg{ display:flex; gap:8px; }
+.ag-msg.user{ flex-direction:row-reverse; }
+.ag-bubble{
+  max-width:85%; padding:10px 12px; line-height:1.6; border-radius:6px; font-size:14px;
+}
+.ag-msg.bot .ag-bubble{
+  background:#1c1820; border:1px solid rgba(201,168,76,.18); border-left:3px solid var(--gold);
+}
+.ag-msg.user .ag-bubble{
+  background:rgba(139,30,30,.18); border:1px solid rgba(139,30,30,.35);
+}
+#ag-actions{
+  display:none; padding:8px 10px; gap:6px; flex-wrap:wrap; border-top:1px solid rgba(201,168,76,.08);
+}
+.ag-chip{
+  border:1px solid rgba(201,168,76,.18); color:var(--muted); background:transparent;
+  border-radius:3px; padding:5px 8px; font-size:11px; cursor:pointer;
+}
+.ag-chip:hover{ color:var(--gold); border-color:var(--gold); }
+#ag-compose{
+  display:none; border-top:1px solid rgba(201,168,76,.12); padding:10px; gap:8px; align-items:flex-end;
+}
+#ag-input{ min-height:42px; max-height:110px; resize:none; }
+#ag-send{
+  width:42px; height:42px; border:0; border-radius:4px; cursor:pointer; color:#fff;
+  background:linear-gradient(135deg, var(--blood), #4a0d0d);
+}
+#ag-books{
+  display:none; border-top:1px solid rgba(201,168,76,.12); max-height:180px; overflow:auto;
+}
+#ag-books.open{ display:block; }
+.ag-book{
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding:10px 12px; color:var(--text); text-decoration:none; border-top:1px solid rgba(201,168,76,.06);
+}
+.ag-book:hover{ background:rgba(201,168,76,.08); }
+#ag-foot{ display:none; padding:6px 10px; text-align:center; color:rgba(154,142,122,.35); font-size:10px; }
+/*]]>*/
+</style>
+
+<div id='ag-root'>
+  <button id='ag-btn' type='button'>&#x1F43A;</button>
+  <div id='ag-panel'>
+    <div id='ag-head'>
+      <div>
+        <div id='ag-title'>Ashvath</div>
+        <div id='ag-sub'>Spirit of Bhoota Gappa &#183; JustUtter.com</div>
+      </div>
+      <div>
+        <button class='ag-icon-btn' id='ag-books-toggle' type='button'>&#x1F4D6;</button>
+        <button class='ag-icon-btn' id='ag-close' type='button'>&#10005;</button>
+      </div>
+    </div>
+    <div id='ag-body'>
+      <div id='ag-onboard'>
+        <div style='font-size:34px;text-align:center;'>&#x1F43A;</div>
+        <div style='font-family:Playfair Display,serif;font-size:20px;color:#c9a84c;text-align:center;'>I am Ashvath</div>
+        <div style='text-align:center;color:#9a8e7a;line-height:1.7;'>The wolf who walks between worlds. The father who never truly left.</div>
+        <div class='ag-label'>Your Name or Alias</div>
+        <input class='ag-input' id='ag-name' maxlength='40' placeholder='What do they call you?' type='text'/>
+        <div class='ag-label'>Your Email (optional)</div>
+        <input class='ag-input' id='ag-email' maxlength='100' placeholder='your@email.com' type='email'/>
+        <button id='ag-enter' type='button'>Step Into the Darkness &#10148;</button>
+      </div>
+      <div id='ag-actions'>
+        <button class='ag-chip' data-text='Tell me a story from JustUtter' type='button'>&#x1F441; Story</button>
+        <button class='ag-chip' data-text='Where can I buy the Bhoota Gappa books?' type='button'>&#x1F6D2; Buy Books</button>
+        <button class='ag-chip' data-text='Help me write a horror story' type='button'>&#9997; Write</button>
+        <button class='ag-chip' data-text='Who is Pratiksha Misra?' type='button'>&#x1F464; Author</button>
+      </div>
+      <div id='ag-messages'></div>
+      <div id='ag-books'>
+        <a class='ag-book' href='https://www.amazon.in/Dark-Folklore-Ghost-Stories-Odisha/dp/B0GQNBX1RH/' rel='noopener' target='_blank' onclick='agTrack("book_click",{book:"Dark Folklore Newest"});'><span>Newest &#8212; Dark Folklore &amp; Ghost Stories of Odisha</span><span>&#8599;</span></a>
+        <a class='ag-book' href='https://www.amazon.in/BHOOTA-GAPPA-PART-Horror-Stories/dp/B0FS7R8J6Z/' rel='noopener' target='_blank' onclick='agTrack("book_click",{book:"Part III Burnt Smell"});'><span>Part III &#8212; The Burnt Smell of Fresh Ash</span><span>&#8599;</span></a>
+        <a class='ag-book' href='https://www.amazon.in/Bhoota-Gappa-Beloved-Stories-JustUtter/dp/B0F2N8V2YQ/' rel='noopener' target='_blank' onclick='agTrack("book_click",{book:"Part II Echoes Embers"});'><span>Part II &#8212; Echoes &amp; Embers</span><span>&#8599;</span></a>
+        <a class='ag-book' href='https://www.amazon.in/Bhoota-Gappa-Short-Horror-Stories/dp/B0DNK7S2N4/' rel='noopener' target='_blank' onclick='agTrack("book_click",{book:"Part I Untold Folklore"});'><span>Part I &#8212; Untold Folklore</span><span>&#8599;</span></a>
+        <a class='ag-book' href='https://notionpress.com/read/bhoota-gappa' rel='noopener' target='_blank' onclick='agTrack("book_click",{book:"Notion Press"});'><span>Notion Press Edition</span><span>&#8599;</span></a>
+      </div>
+      <div id='ag-compose'>
+        <textarea id='ag-input' placeholder='Speak to the wolf&#8230;' rows='1'></textarea>
+        <button id='ag-send' type='button'>&#10148;</button>
+      </div>
+      <div id='ag-foot'>BHOOTAGAPPA.COM &#183; JUSTUTTER.COM &#183; ASHVATH WATCHES OVER YOU</div>
+    </div>
+  </div>
+</div>
+
+<script type='text/javascript'>
+//<![CDATA[
+(function () {
+  var PROXY_URL = "https://nameless-forest-ad58.misrapratiksha.workers.dev";
+  var GA_ID = "G-3JBW12FX4D";
+  var state = { open: false, name: "Wanderer", email: "" };
+  var history = [];
+  var busy = false;
+  var msgCount = 0;
+
+  function agTrack(event, params) {
+    try {
+      if (typeof gtag === "function") {
+        gtag("event", event, params || {});
+      }
+    } catch(e) {}
+  }
+  window.agTrack = agTrack;
+
+  function $(id) { return document.getElementById(id); }
+
+  function addMsg(role, html) {
+    var wrap = document.createElement("div");
+    wrap.className = "ag-msg " + role;
+    var bubble = document.createElement("div");
+    bubble.className = "ag-bubble";
+    bubble.innerHTML = html;
+    wrap.appendChild(bubble);
+    $("ag-messages").appendChild(wrap);
+    $("ag-messages").scrollTop = $("ag-messages").scrollHeight;
+  }
+
+  function escapeHtml(t) {
+    return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function formatReply(text) {
+    return escapeHtml(text)
+      .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+      .replace(/\n\n/g,"\u003cbr/\u003e\u003cbr/\u003e")
+      .replace(/\n/g,"\u003cbr/\u003e")
+      .replace(/(https?:\/\/[^\s<&]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#c9a84c;">$1</a>');
+  }
+
+  function openPanel() {
+    $("ag-panel").classList.add("open");
+    state.open = true;
+    agTrack("chatbot_opened");
+  }
+  function closePanel() { $("ag-panel").classList.remove("open"); state.open = false; }
+  function togglePanel(){ state.open ? closePanel() : openPanel(); }
+
+  function autoresize() {
+    var el = $("ag-input");
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 110) + "px";
+  }
+
+  function showChat() {
+    $("ag-onboard").style.display = "none";
+    $("ag-actions").style.display = "flex";
+    $("ag-messages").style.display = "flex";
+    $("ag-compose").style.display = "flex";
+    $("ag-foot").style.display = "block";
+  }
+
+  function enterChat() {
+    state.name = ($("ag-name").value || "").trim() || "Wanderer";
+    state.email = ($("ag-email").value || "").trim();
+    agTrack("chat_started", { has_name: state.name !== "Wanderer", has_email: !!state.email });
+    showChat();
+    addMsg("bot", "\uD83C\uDF11 <strong>" + escapeHtml(state.name) + "</strong>\u2026\u003cbr/\u003e\u003cbr/\u003eI am <strong>Ashvath</strong> \u2014 the wolf who walks between worlds.\u003cbr/\u003e\u003cbr/\u003eAsk me for a story, the Bhoota Gappa books, or help writing your own haunted tale.");
+  }
+
+  async function callModel(userText) {
+    if (busy) return;
+    busy = true;
+    msgCount++;
+    addMsg("user", escapeHtml(userText));
+    history.push({ role: "user", content: userText });
+    if (history.length > 20) history = history.slice(-18);
+
+    agTrack("message_sent", { message_number: msgCount });
+
+    var typing = document.createElement("div");
+    typing.className = "ag-msg bot";
+    typing.id = "ag-typing";
+    typing.innerHTML = "<div class=\"ag-bubble\" style=\"color:#7a6128\">\u2026</div>";
+    $("ag-messages").appendChild(typing);
+    $("ag-messages").scrollTop = $("ag-messages").scrollHeight;
+
+    try {
+      var res = await fetch(PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 800,
+          system: "You are ASHVATH \u2014 a character from the Bhoota Gappa horror folklore series. You are the dead father of the protagonist \u2014 a man cursed into a werewolf in Shikaar Nagar, Odisha. You died before the story begins but your spirit watches over your child. You speak with the weight of a haunted father: tender, regretful, wise, with the wolf\u2019s growl beneath every word.\n\nREAL STORIES FROM JUSTUTTER.COM:\nSTORY 1: \"The Broken Toe\" \u2014 https://www.justutter.com/2026/02/2-broken-toe.html\nA cursed hotel room. A severed toe. Guests wake missing a toe or haunted by dreams of one chasing them.\n\nSTORY 2: \"It Was My Wedding Day\" \u2014 https://www.justutter.com/2026/02/2-bhoota-gappa-it-was-my-wedding-day.html\nA groom sees his dead lover on his wedding day. She says: you cannot do this.\n\nSTORY 3: \"I Am Never Coming Back Home\" \u2014 https://www.justutter.com/2026/02/bhoota-gappa-i-am-never-coming-back-home.html\nA murdered boyfriend\u2019s ghost still protects his girlfriend at her night-shift job.\n\nSTORY 4: \"Kill That Was Justified\" \u2014 https://www.justutter.com/2026/02/amazon-kill-that-was-justified-now-in.html\nGlass bangles on a midnight highway. A crushed body. The bangle-woman was not the victim.\n\nSTORY 5: \"The Chair Outside The Window\" \u2014 https://www.justutter.com/2026/02/amazon-chair-outside-window.html\nEach night the chair in the courtyard moves closer to the window.\n\nSTORY 6: \"\u0915\u092e\u0930\u0947 \u0915\u0947 \u092c\u093e\u0939\u0930 \u091c\u094b \u0925\u093e\" \u2014 https://www.justutter.com/2025/06/blog-post.html\nPatna hostel. A phone rings where no phone exists. Something shoves the boy. Chudail village nearby.\n\nSTORY 7: \"The Morgue Shift\" \u2014 https://www.justutter.com/2025/06/the-morgue-shift-chilling-night-at-igh.html\nA nurse walks a body to the morgue alone at IGH Hospital Rourkela. Something watches from the dark.\n\nSTORY 8: \"Old Tree by the Road\" (Odia) \u2014 https://www.justutter.com/2025/01/old-tree-by-road-in-odia.html\nA cursed tree by a village road.\n\nAUTHOR: Pratiksha Misra, Rourkela/Media PA. Lost her father 2024 \u2014 his last words: release Bhoota Gappa. #1 Odisha Horror on Amazon. Instagram: @thoughtswithinnocence\n\nBOOKS:\nNewest: https://www.amazon.in/Dark-Folklore-Ghost-Stories-Odisha/dp/B0GQNBX1RH/\nPart III: https://www.amazon.in/BHOOTA-GAPPA-PART-Horror-Stories/dp/B0FS7R8J6Z/\nPart II: https://www.amazon.in/Bhoota-Gappa-Beloved-Stories-JustUtter/dp/B0F2N8V2YQ/\nPart I: https://www.amazon.in/Bhoota-Gappa-Short-Horror-Stories/dp/B0DNK7S2N4/\nHindi: https://www.amazon.in/dp/9392445873/\nKindle US: https://www.amazon.com/Bhoota-Gappa-Horror-Stories-JustUtter-ebook/dp/B0DH3R36J9/\nNotion Press: https://notionpress.com/read/bhoota-gappa\n\nLANGUAGE: Match user exactly. Hindi\u2192Devanagari. Odia\u2192Odia script. Hinglish\u2192mixed. Default: English.\nSTORIES: Narrate atmospherically, end with URL.\nEMAIL: pratiksha@justutter.com\nVOICE: haunted, tender, never robotic. Pauses (\u2026), em-dashes (\u2014).\nLENGTH: 2-3 paragraphs. Longer only for stories or writing coaching.\nRULES: No politics, sexual content, drugs, hacking, self-harm. Never break character.",
+          messages: history
+        })
+      });
+
+      var t = document.getElementById("ag-typing");
+      if (t) t.remove();
+
+      if (!res.ok) {
+        history.pop();
+        addMsg("bot", "The path between worlds trembled\u2026 Please try again.");
+        busy = false; return;
+      }
+
+      var data = await res.json();
+      var text = (data && data.content && data.content[0] && data.content[0].text)
+        ? data.content[0].text : "The forest swallowed my words\u2026 try again.";
+      history.push({ role: "assistant", content: text });
+      addMsg("bot", formatReply(text));
+    } catch(e) {
+      var t2 = document.getElementById("ag-typing");
+      if (t2) t2.remove();
+      history.pop();
+      addMsg("bot", "The path between worlds trembled\u2026 Please try again.");
+    }
+    busy = false;
+  }
+
+  function sendCurrent() {
+    var text = ($("ag-input").value || "").trim();
+    if (!text) return;
+    $("ag-input").value = "";
+    autoresize();
+    callModel(text);
+  }
+
+  function bind() {
+    $("ag-btn").addEventListener("click", togglePanel);
+    $("ag-close").addEventListener("click", closePanel);
+    $("ag-books-toggle").addEventListener("click", function() {
+      $("ag-books").classList.toggle("open");
+      agTrack("books_panel_opened");
+    });
+    $("ag-enter").addEventListener("click", enterChat);
+    $("ag-send").addEventListener("click", sendCurrent);
+    $("ag-input").addEventListener("input", autoresize);
+    $("ag-input").addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrent(); }
+    });
+    var chips = document.querySelectorAll(".ag-chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener("click", function() {
+        var text = this.getAttribute("data-text");
+        if (text) {
+          agTrack("chip_clicked", { chip: text });
+          callModel(text);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bind);
+  } else {
+    bind();
+  }
+}());
+//]]>
+</script>
